@@ -182,7 +182,7 @@ make_key() {
 	[[ "$output" == *"usage: latest-release.sh OWNER/NAME"* ]]
 }
 
-@test "latest-release picks the newest published release" {
+@test "latest-release picks the newest published release with a package asset" {
 	command -v jq >/dev/null || skip "jq is missing"
 
 	stub="${WORK}/bin"
@@ -202,10 +202,11 @@ while [ $# -gt 0 ]; do
 done
 jq -r "$expr" <<'JSON'
 [
-  {"tag_name": "v1.9.0", "draft": false, "prerelease": false, "published_at": "2026-03-01T00:00:00Z"},
-  {"tag_name": "v2.0.0", "draft": false, "prerelease": false, "published_at": "2026-01-01T00:00:00Z"},
-  {"tag_name": "v3.0.0", "draft": true, "prerelease": false, "published_at": "2026-04-01T00:00:00Z"},
-  {"tag_name": "v4.0.0-rc1", "draft": false, "prerelease": true, "published_at": "2026-05-01T00:00:00Z"}
+  {"tag_name": "v1.9.0", "draft": false, "prerelease": false, "published_at": "2026-03-01T00:00:00Z", "assets": [{"name": "pkg_1.9.0_amd64.deb"}]},
+  {"tag_name": "v2.0.0", "draft": false, "prerelease": false, "published_at": "2026-01-01T00:00:00Z", "assets": [{"name": "pkg-2.0.0.x86_64.rpm"}]},
+  {"tag_name": "v2.1.0", "draft": false, "prerelease": false, "published_at": "2026-03-15T00:00:00Z", "assets": [{"name": "helper-2.1.0-x86_64-unknown-linux-gnu.tar.gz"}]},
+  {"tag_name": "v3.0.0", "draft": true, "prerelease": false, "published_at": "2026-04-01T00:00:00Z", "assets": [{"name": "pkg_3.0.0_amd64.deb"}]},
+  {"tag_name": "v4.0.0-rc1", "draft": false, "prerelease": true, "published_at": "2026-05-01T00:00:00Z", "assets": [{"name": "pkg_4.0.0~rc1_amd64.deb"}]}
 ]
 JSON
 STUB
