@@ -122,8 +122,9 @@ deb_rows=$(find "$out/deb/dists/stable/main" -name Packages -exec cat {} + |
 
 rpm_rows=
 if find "$out/rpm/el10" -maxdepth 1 -name '*.rpm' | grep -q .; then
+	# One row per package name and version, whatever the architectures.
 	rpm_rows=$(rpm -qp --qf '%{NAME} %{VERSION}-%{RELEASE}\n' \
-		"$out/rpm/el10"/*.rpm 2>/dev/null | awk "$escape_rows")
+		"$out/rpm/el10"/*.rpm 2>/dev/null | sort -u | awk "$escape_rows")
 fi
 
 fingerprint=
